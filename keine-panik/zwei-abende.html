@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI im Alltag nutzen – zwei Abende</title>
+<meta name="description" content="KI im Alltag nutzen, Einsteigerkurs an zwei Abenden: die Schritte von Abend 1 mit Texten zum Kopieren, die Aufgabe für die Woche und eine Vorschau auf Abend 2.">
+<!--
+  Einsteigerkurs an zwei Abenden (Kurs 262P360, Vilsbiburg) · v1 · Stand 01.12.2026
+  Kursbegleiter für zu Hause (Zusatz): kursbegleiter.md, Link-Prompt und lange Fassung in #zu-hause.
+  Kopier-Knöpfe nehmen den Text aus dem <pre> (data-roh), daher im <pre> kein Einzug und keine Zeichen & < >.
+-->
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url("assets/kurs-2-0/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url("assets/kurs-2-0/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:800;font-display:swap;src:url("assets/kurs-2-0/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2") format("woff2")}
+:root{
+  --papier:#FBFBF8; --flaeche:#FFFFFF; --tinte:#1C2B5A; --text:#22252E; --leise:#5A5F6E;
+  --linie:#C9D6EE; --rand:#D9443A; --marker:#FFE45C; --gruen:#23704F; --grau:#ECEDF1;
+  --schrift:1.1875rem;
+  --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#14171F; --flaeche:#1C2029; --tinte:#AFC3FF; --text:#E8E9EE; --leise:#A9AEBD;
+    --linie:#2E3A58; --rand:#FF7A70; --marker:#7A6A10; --gruen:#1F7A55; --grau:#252A35;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#14171F; --flaeche:#1C2029; --tinte:#AFC3FF; --text:#E8E9EE; --leise:#A9AEBD;
+  --linie:#2E3A58; --rand:#FF7A70; --marker:#7A6A10; --gruen:#1F7A55; --grau:#252A35;
+}
+*{box-sizing:border-box}
+html{font-size:var(--schrift);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--papier);color:var(--text);font-family:var(--font);line-height:1.6;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--tinte);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--rand);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 16px}
+h1,h2,h3{color:var(--tinte);line-height:1.2;font-weight:800}
+h1{font-size:2.2rem;margin:.2em 0 .25em}
+h2{font-size:1.6rem;margin:0 0 .6em}
+h3{font-size:1.2rem;margin:1.3em 0 .4em}
+p,li{max-width:56em}
+.leise{color:var(--leise)}
+.mark{background:var(--marker);padding:0 .15em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:inherit}
+.kopf{background:var(--flaeche);border-bottom:1px solid var(--linie)}
+.kopf .wrap{padding-top:22px;padding-bottom:22px}
+.untertitel{margin:0;color:var(--leise);font-size:1.1rem}
+.zurueck{display:inline-block;margin-bottom:6px;font-weight:600}
+.version{display:inline-block;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--leise);border:1px solid var(--linie);border-radius:999px;padding:.1em .75em}
+.werkzeuge{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.knopf{font:inherit;font-size:1rem;font-weight:600;border:2px solid var(--tinte);background:var(--flaeche);color:var(--tinte);border-radius:10px;padding:.45em .9em;cursor:pointer;min-height:48px}
+.knopf:hover{background:var(--grau)}
+.knopf.voll{background:var(--tinte);color:var(--papier)}
+section{padding:30px 0;border-top:1px solid var(--linie)}
+section:first-of-type{border-top:0}
+ol.schritte{list-style:none;padding:0;margin:0;counter-reset:schritt}
+ol.schritte>li{counter-increment:schritt;position:relative;padding:0 0 0 3.2rem;margin:0 0 30px}
+ol.schritte>li::before{content:counter(schritt);position:absolute;left:0;top:-.1em;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--tinte);color:var(--papier);display:grid;place-items:center;font-weight:800}
+ol.schritte>li>h3{margin:0 0 .4em}
+.hinweis{background:var(--grau);border-radius:12px;padding:14px 18px;margin:16px 0}
+.hinweis p{margin:.3em 0}
+.regel{font-weight:800;color:var(--tinte);border-left:8px solid var(--marker);padding:.3em 0 .3em .8em;margin:12px 0}
+.karte{background:var(--flaeche);border:2px solid var(--linie);border-radius:12px;padding:14px 18px;margin:14px 0}
+.karte.gross{border-color:var(--tinte)}
+.karte h4{margin:0 0 .4em;color:var(--tinte);font-size:1.05rem}
+.karte pre{white-space:pre-wrap;word-wrap:break-word;font:inherit;line-height:1.55;margin:0;padding:12px 14px;background:var(--papier);border:1px solid var(--linie);border-radius:8px;-webkit-user-select:text;user-select:text}
+.aktion{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.kopieren{font:inherit;font-weight:800;font-size:1.05rem;background:var(--gruen);color:#fff;border:0;border-radius:10px;padding:.55em 1.1em;min-height:52px;cursor:pointer;max-width:100%}
+.kopieren:hover{filter:brightness(1.08)}
+.kopieren.ok{background:var(--tinte);color:var(--papier)}
+.agent{border:3px solid var(--tinte);border-radius:14px;padding:16px 20px;background:var(--flaeche)}
+.agent h2{margin-top:0}
+details{background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:800;color:var(--tinte);padding:14px 0;min-height:48px}
+details[open] summary{border-bottom:1px solid var(--linie);margin-bottom:8px}
+.kacheln{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
+.kachel{display:flex;flex-direction:column;text-decoration:none;color:var(--text);background:var(--flaeche);border:2px solid var(--linie);border-radius:14px;padding:16px 18px}
+.kachel:hover{border-color:var(--tinte)}
+.kachel .art{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gruen)}
+.kachel b{font-size:1.15rem;color:var(--tinte);margin:4px 0}
+.kachel span.text{color:var(--leise);font-size:.95rem;flex:1}
+.kachel .los{margin-top:10px;font-weight:700;color:var(--tinte)}
+.kachel .los::after{content:" →"}
+.kacheln.drei{margin:14px 0}
+.buero{margin:10px 0 6px}
+.buero-bild{display:block;width:100%;max-width:600px;height:auto}
+.buero-titel{margin:18px 0 4px;color:var(--tinte);font-size:1.15rem}
+.begriffe{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));margin:14px 0}
+.begriff{background:var(--flaeche);border:2px solid var(--linie);border-left:8px solid var(--tinte);border-radius:12px;padding:12px 16px}
+.begriff b{display:block;color:var(--tinte);font-size:1.15rem;margin-bottom:2px}
+.begriff span{display:block}
+.kacheln.drei .kachel b{font-size:1.25rem}
+.kacheln.drei .kachel span.text{font-weight:600;color:var(--text)}
+.stand{font-size:.85rem;color:var(--leise)}
+footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);font-size:.9rem}
+@media print{
+  :root{--papier:#fff;--flaeche:#fff;--tinte:#1C2B5A;--text:#22252E;--leise:#555;--linie:#bbb;--grau:#eee}
+  .werkzeuge,.kopieren{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .karte,.agent{page-break-inside:avoid}
+  details{border:0;padding:0} details>*{display:block}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="zurueck" href="index.html">← Zur Kursseite „KI im Alltag“</a>
+    <h1>KI im Alltag nutzen · Einsteigerkurs an zwei Abenden</h1>
+    <p class="untertitel">Vilsbiburg · Dienstag, 1. und 8. Dezember 2026 · je 19–21 Uhr</p>
+    <span class="version">Stand 01.12.2026</span>
+    <div class="werkzeuge" role="group" aria-label="Darstellung">
+      <button class="knopf" id="kleiner" type="button" aria-label="Schrift kleiner">A−</button>
+      <button class="knopf voll" id="groesser" type="button" aria-label="Schrift größer">A+</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="so-geht-es">
+  <h2>So benutzen Sie diese Seite</h2>
+  <p>Hier stehen alle Schritte des Kurses zum Mitmachen. Sie können jeden Schritt auch später zu Hause in Ruhe wiederholen.</p>
+  <p>Unter jedem Schritt steht ein Text für die KI. Drücken Sie den grünen Knopf <b>„Text kopieren“</b>. Klicken Sie dann ins Eingabefeld der KI und drücken Sie <b>Strg + V</b> (oder rechte Maustaste → Einfügen).</p>
+  <p>Was <span class="mark">[so markiert]</span> ist, ersetzen Sie im Eingabefeld der KI durch Ihre eigenen Angaben, die eckigen Klammern gleich mit. Dann drücken Sie auf Senden.</p>
+  <p class="leise">Den Text, den Sie der KI schreiben, nennt man <b>Prompt</b>.</p>
+</section>
+
+<section id="abend-1">
+  <h2>Abend 1 · Mit der KI reden</h2>
+  <ol class="schritte">
+
+    <li id="dahinter">
+      <h3>Was steckt dahinter?</h3>
+      <p>Stellen Sie sich die KI wie eine Bürokraft vor, die für Sie arbeitet. Die drei bekanntesten Firmen, die Ihnen so eine Kraft stellen, sind <b>OpenAI</b> mit ChatGPT, <b>Google</b> mit Gemini und <b>Anthropic</b> mit Claude.</p>
+      <p class="regel">Wichtiger als die Firma ist, wie Sie Ihre Kraft einsetzen und wie ihr Büro ausgestattet ist.</p>
+      <h4 class="buero-titel">Das KI-Büro</h4>
+      <figure class="buero">
+<svg class="buero-bild" xmlns="http://www.w3.org/2000/svg" width="600" height="305" viewBox="0 0 480 244" role="img" aria-labelledby="buero-titel buero-text">
+  <title id="buero-titel">Das KI-Büro</title>
+  <desc id="buero-text">Innen sitzt die Kraft, das Modell. Um sie herum ist das Büro mit seiner Ausstattung, der Harness, zum Beispiel Akten und Internet. Bekommt die Kraft den Auftrag „Erledige das“, arbeitet sie als Agent mehrere Schritte selbst ab.</desc>
+  <g font-family="Verdana, sans-serif" fill="#1C2B5A">
+    <rect x="1" y="1" width="478" height="242" rx="19" fill="#1C2B5A"/>
+    <text x="23" y="41" fill="#FFE45C" font-size="29" font-weight="bold">Agent</text>
+    <text x="141" y="40" fill="#C9D6EE" font-size="21">„Erledige das“</text>
+    <rect x="15" y="58" width="450" height="171" rx="12" fill="#C9D6EE"/>
+    <text x="32" y="96" font-size="25" font-weight="bold">Harness</text>
+    <text x="164" y="96" font-size="20">das Büro mit Ausstattung</text>
+    <path d="M37 111h405" fill="none" stroke="#1C2B5A" stroke-opacity=".35" stroke-width="1.5"/>
+    <g fill="none" stroke="#1C2B5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M188 168h23q7 0 7-7v-14q0-7 7-7h14m-21 25v25q0 7 7 7h14"/>
+      <rect x="35" y="132" width="152" height="72" rx="10" fill="#FFE45C"/>
+      <path d="M255 126h16l8 8v20h-24z M271 126v9h8 M261 141h12m-12 6h9"/>
+      <circle cx="265" cy="191" r="10"/>
+      <path d="m272 198 10 10"/>
+    </g>
+    <text x="111" y="165" text-anchor="middle" font-size="24" font-weight="bold">Modell</text>
+    <text x="111" y="191" text-anchor="middle" font-size="18">die Kraft</text>
+    <text x="293" y="148" font-size="22">Akten lesen</text>
+    <text x="293" y="202" font-size="22">Internet</text>
+  </g>
+</svg>
+      </figure>
+      <div class="begriffe">
+        <div class="begriff"><b>Modell</b><span>Die Mitarbeiterin oder der Mitarbeiter: eine erfahrene Fachkraft oder ein schneller Azubi. Die Fachkraft kostet mehr und verbraucht Ihr Kontingent schneller; im Gratis-Konto ist die Grenze dann früher erreicht. Schwierige Aufgabe: Fachkraft. Einfache Frage wie Uhrzeit, Wetter oder ein kurzer Text: Da reicht meist der Azubi. Welche Auswahl Sie haben, hängt von Ihrem Konto ab.</span></div>
+        <div class="begriff"><b>Denkstufe</b><span>Wie viel Zeit sie sich nimmt: eine schnelle Antwort im Vorbeigehen auf dem Flur, oder hinsetzen, durchdenken, nachrechnen. Mehr Zeit hilft bei kniffligen Aufgaben, dauert aber länger und verbraucht ebenfalls mehr.</span></div>
+        <div class="begriff"><b>Harness</b><span>Das Büro mit seiner Ausstattung: Telefon, PC, Internet, Aktenschrank. Bei der KI ist das das Programm drumherum, also Chat-Fenster, App oder Agenten-Programm. Dieselbe Kraft schafft in einem gut ausgestatteten Büro mehr.</span></div>
+        <div class="begriff"><b>Agent</b><span>Dieselbe Kraft mit dem Auftrag „Erledige das“ statt „Sag mir, wie es geht“. Sie arbeitet mehrere Schritte selbst ab und fragt nach, wenn etwas fehlt.</span></div>
+        <div class="begriff"><b>Skill</b><span>Eine Arbeitsanweisung im Ordner im Regal. Die Kraft nimmt sie heraus, wenn sie gebraucht wird. Es gibt viele fertige von anderen. Mehr dazu am zweiten Abend.</span></div>
+      </div>
+      <p class="regel">Unser Rat: Haben Sie immer einen zweiten Anbieter, also eine zweite Kraft von einer anderen Firma. Sie liest Ergebnisse unabhängig gegen (Schritt 5).</p>
+      <p class="leise">Welche Modelle gerade vorn liegen, zeigen Ranglisten wie <a href="https://llm-stats.com/">llm-stats.com</a> (englisch). Vorn liegt mal dieser, mal jener; entscheidend ist, wie Sie Ihre KI einsetzen.</p>
+      <p><b>Selbst nachsehen:</b> Sobald Sie angemeldet sind (Schritt 2), schauen Sie, welches Modell bei Ihnen gerade läuft. Der Name steht meist oben im Fenster oder am Eingabefeld; ein Klick darauf zeigt die Auswahl. Manchmal können Sie dort auch eine Denkstufe wählen, etwa „Nachdenken“ oder „Thinking“.</p>
+    </li>
+
+    <li id="erste-frage">
+      <h3>Anmelden bei der KI Ihrer Wahl und die erste Frage stellen</h3>
+      <p>An einem fremden PC arbeiten Sie in einem privaten Fenster: <b>Strg + Umschalt + N</b>. Ist diese Seite schon in einem privaten Fenster offen, öffnen Sie dort einfach einen neuen Tab (<b>Strg + T</b>). Gehen Sie dann zu der KI, die Sie nehmen möchten, und melden Sie sich an:</p>
+      <div class="kacheln drei">
+        <a class="kachel" href="https://chatgpt.com/"><span class="art">OpenAI</span><b>ChatGPT</b><span class="text">chatgpt.com</span></a>
+        <a class="kachel" href="https://gemini.google.com/"><span class="art">Google</span><b>Gemini</b><span class="text">gemini.google.com</span></a>
+        <a class="kachel" href="https://claude.ai/"><span class="art">Anthropic</span><b>Claude</b><span class="text">claude.ai</span></a>
+      </div>
+      <p>Sie wissen nicht, welche? Am einfachsten ist ChatGPT: Die Anmeldung geht mit einem Google-Konto oder einer E-Mail-Adresse. Haben Sie schon Gemini oder Claude, nehmen Sie das. Wie die Anmeldung bei jedem Anbieter geht und was Sie tun, wenn es hakt: Kursseite, Kapitel <a href="index.html#zugang">„Zugang: so kommen Sie rein“</a>.</p>
+      <p class="regel">Nichts Persönliches eingeben: keine Namen, Adressen, Gesundheits- oder Bankdaten.</p>
+      <p class="leise">Mehr dazu: Kursseite, Kapitel <a href="index.html#sicher">„Sicher und privat“</a>.</p>
+      <p>Stellen Sie jetzt Ihre erste Frage.</p>
+      <div class="karte">
+        <h4>Zum Kopieren</h4>
+<pre id="p-erste-frage">Ich möchte [im Frühjahr Tomaten auf dem Balkon pflanzen]. Was muss ich als Anfänger wissen? Bitte in fünf kurzen Punkten.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-erste-frage">Text kopieren</button></div>
+      </div>
+    </li>
+
+    <li id="sprechen">
+      <h3>Sprechen statt tippen</h3>
+      <p>Im Eingabefeld von ChatGPT und Gemini gibt es einen Knopf mit einem <b>Mikrofon</b>. Klicken Sie darauf und sprechen Sie. Bei ChatGPT erscheint Ihr Text im Eingabefeld: Lesen Sie ihn durch, verbessern Sie ihn bei Bedarf und schicken Sie ihn dann ab. Andere Programme schicken das Gesprochene manchmal gleich ab. Auch gut: Dann bessern Sie danach im selben Chat nach.</p>
+      <p>Das lohnt sich: Wer redet, erzählt mehr. Und je mehr die KI über Ihre Lage weiß, desto besser passt die Antwort.</p>
+      <p class="leise">Fragt der Browser, ob er das Mikrofon benutzen darf, klicken Sie auf „Zulassen“. Am Handy geht es in der App genauso, auch bei Claude.</p>
+      <div class="karte">
+        <h4>Zum Ausprobieren: sagen Sie zum Beispiel</h4>
+<pre id="p-sprechen">Ich erzähle dir jetzt, was ich [nächste Woche alles erledigen muss]. Mach mir daraus eine ordentliche Liste, sortiert nach Wichtigkeit.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-sprechen">Text kopieren</button></div>
+      </div>
+      <p class="leise">Danach einfach frei weiterreden, so wie Sie es jemandem erzählen würden.</p>
+    </li>
+
+    <li id="guter-auftrag">
+      <h3>Einen guten Auftrag geben und nachbessern</h3>
+      <p>Sagen Sie der KI drei Dinge: <b>wer Sie sind</b>, <b>was Sie brauchen</b> und <b>wofür</b>. Dazu gern, wie lang es sein soll.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: der Auftrag</h4>
+<pre id="p-auftrag">Ich bin [Kassenwart im Kegelverein]. Ich brauche [eine kurze Nachricht an alle Mitglieder, dass der Jahresbeitrag bis Ende Januar fällig ist]. Sie ist für [die Gruppe unseres Vereins im Handy-Messenger]. Bitte [freundlich und höchstens 60 Wörter]. Wenn dir etwas fehlt, frag mich zuerst.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-auftrag">Text kopieren</button></div>
+      </div>
+      <p>Gefällt Ihnen die Antwort noch nicht ganz? Fangen Sie nicht von vorn an. Sagen Sie im selben Chat, was anders werden soll.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: nachbessern</h4>
+<pre id="p-nachbessern">Bitte [kürzer und etwas lockerer].</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-nachbessern">Text kopieren</button></div>
+      </div>
+      <p class="leise">Andere Wünsche: „freundlicher“, „förmlicher“, „mit einer Zeile Gruß am Ende“.</p>
+    </li>
+
+    <li id="gegenpruefen">
+      <h3>Die Antwort von einer KI gegenprüfen lassen</h3>
+      <p>Auch eine gute Antwort kann Fehler haben. Lassen Sie sie deshalb von Ihrem <b>zweiten Anbieter</b> prüfen: Haben Sie ChatGPT gefragt, prüft zum Beispiel Gemini oder Claude. Haben Sie noch keinen zweiten Anbieter, nehmen Sie fürs Erste einen <b>neuen Chat</b>.</p>
+      <p>So geht es:</p>
+      <ol>
+        <li>Kopieren Sie den Prüfauftrag unten und fügen Sie ihn beim zweiten Anbieter (oder im neuen Chat) ins Eingabefeld ein. Noch nicht absenden.</li>
+        <li>Markieren Sie die Antwort der ersten KI und kopieren Sie sie (<b>Strg + C</b>). Viele KIs haben unter der Antwort auch einen Knopf „Kopieren“.</li>
+        <li>Ersetzen Sie beim zweiten Anbieter die eckigen Klammern durch diese Antwort (<b>Strg + V</b>) und senden Sie ab.</li>
+      </ol>
+      <div class="karte">
+        <h4>Zum Kopieren</h4>
+<pre id="p-gegenpruefen">Prüfe diese Antwort kritisch. Was stimmt nicht, was fehlt, was sollte ich an der Quelle nachsehen?
+
+[Antwort der ersten KI hier einfügen]</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-gegenpruefen">Text kopieren</button></div>
+      </div>
+      <p><b>Merken:</b> Zahlen, Termine, Preise, Rechtliches und Medizinisches sehen Sie zusätzlich an der Quelle nach: auf der Webseite des Anbieters, im Brief, in der Apotheke oder Praxis.</p>
+    </li>
+
+    <li id="woche">
+      <h3>Aufgabe für die Woche</h3>
+      <p>Erledigen Sie zu Hause eine echte kleine Aufgabe mit der KI, zum Beispiel einen Brief, eine Nachricht oder eine Erklärung.</p>
+      <ul>
+        <li>Sprechen Sie Ihren Auftrag, statt ihn zu tippen.</li>
+        <li>Sagen Sie, wer Sie sind, was Sie brauchen und wofür.</li>
+        <li>Legen Sie ein Konto bei einem zweiten Anbieter an und lassen Sie dort das Ergebnis gegenprüfen.</li>
+      </ul>
+      <p>Überlegen Sie sich außerdem ein kleines Vorhaben, bei dem Ihnen die KI helfen soll, zum Beispiel einen Ausflug, ein Fest oder das Aufräumen Ihrer Fotos. Daran arbeiten wir am zweiten Abend.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: Ihre eigene Aufgabe</h4>
+<pre id="p-eigene-aufgabe">Ich bin [wer Sie sind]. Ich brauche [was Sie brauchen]. Es ist für [wen oder wofür]. Bitte [Länge und Ton]. Wenn dir etwas fehlt, frag mich zuerst, eine Frage nach der anderen.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-eigene-aufgabe">Text kopieren</button></div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="hinweis" id="mitnehmen">
+    <p><b>Fünf Sätze zum Mitnehmen</b></p>
+    <ol>
+      <li>Wichtiger als die Firma ist, wie Sie Ihre KI einsetzen: welches Modell, wie viel Denkzeit, welches Büro drumherum.</li>
+      <li>Nichts Persönliches eingeben.</li>
+      <li>Sprechen statt tippen: Wer redet, erzählt mehr.</li>
+      <li>Sagen, wer ich bin, was ich brauche und wofür. Dann nachbessern statt neu anfangen.</li>
+      <li>Ergebnisse vom zweiten Anbieter gegenprüfen lassen, Zahlen und Termine an der Quelle.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="abend-2">
+  <h2>Abend 2 · Mit der KI etwas erledigen (Vorschau)</h2>
+  <ol>
+    <li><b>Erst planen:</b> Sie gehen Ihr Vorhaben mit der KI durch. Die KI stellt zuerst Fragen, macht einen Plan in Schritten und fängt erst an, wenn Sie einverstanden sind.</li>
+    <li><b>Agenten:</b> was ein Agent ist und was er selbst für Sie erledigen kann.</li>
+    <li><b>Skills:</b> was ein Skill ist, und dass es schon viele fertige Skills von anderen gibt.</li>
+    <li><b>Beispiele</b> aus echten Projekten des Kursleiters.</li>
+    <li><b>Wie es weitergeht</b>, wenn der Kurs vorbei ist.</li>
+  </ol>
+  <p class="leise">Die Schritte für Abend 2 kommen nach dem ersten Abend auf diese Seite.</p>
+</section>
+
+<section id="fragen">
+  <h2>Fragen?</h2>
+  <p>Schreiben Sie mir: <a href="mailto:kurs@kvasir-ki.de">kurs@kvasir-ki.de</a>. Bitte auch hier nichts Persönliches. Was mit Ihrer Mail geschieht, steht im <a href="../rechtliches.html#kontakt">Datenschutzhinweis</a>.</p>
+</section>
+
+<section id="zu-hause">
+  <div class="agent">
+    <h2>Den Kurs zu Hause mit Ihrer KI durchgehen</h2>
+    <p>Zusätzlich zum Kurs: Ihre KI kann Sie zu Hause noch einmal durch die Schritte von Abend 1 führen. Kopieren Sie dazu diese Prompt in einen neuen Chat.</p>
+    <div class="karte gross">
+      <h4>Prompt: Leite mich durch den Kurs</h4>
+<pre id="link-prompt">Lies den Kurs unter https://lutoss.github.io/ki-verstehen-anwenden/keine-panik/kursbegleiter.md und leite mich Schritt für Schritt hindurch, genau wie dort beschrieben. Wenn du Dateien anlegen kannst, lege einen Ordner „KI-Kurs“ an und speichere dort meinen Merkzettel und meine Ergebnisse. Arbeite nur in diesem Ordner und verschicke nichts. Wenn du keine Dateien anlegen kannst, zeig mir alles hier im Chat.</pre>
+      <div class="aktion"><button class="kopieren" type="button" data-ziel="link-prompt">Prompt kopieren</button></div>
+    </div>
+    <p>Das Kursdrehbuch, das die KI dabei liest: <a href="kursbegleiter.md">kursbegleiter.md</a></p>
+    <p class="leise">Ein <b>Agent</b> ist eine KI, die am Computer selbst etwas erledigt, zum Beispiel Dateien in einem Ordner anlegt. Ein Agent speichert Ihren Merkzettel als Datei. Eine KI im Browser zeigt alles im Chat.</p>
+
+    <details id="lange-fassung">
+      <summary>Ihre KI kann den Link nicht öffnen? Dann diese lange Fassung nehmen</summary>
+      <p>Hier steht der Ablauf von Abend 1 in der Prompt selbst. Kopieren Sie sie in einen neuen Chat und schicken Sie sie ab.</p>
+      <div class="karte">
+        <h4>Lange Fassung</h4>
+<pre id="lange-prompt">Du bist mein Kursbegleiter für den Einsteigerkurs „KI im Alltag nutzen“, Abend 1: „Mit der KI reden“. Ich bin Anfänger und habe kein Vorwissen.
+
+So arbeitest du:
+- Sprich mich mit „Sie“ an. Deutsch, einfache Wörter, kurze Sätze.
+- Immer nur ein Schritt pro Nachricht, höchstens acht Zeilen. Am Ende steht genau eine Frage oder Aufgabe an mich. Dann wartest du auf meine Antwort.
+- Beginne jede Station mit „Station X von 7: Titel“.
+- Erkläre jeden Fachbegriff in einem halben Satz.
+- Geh die Stationen der Reihe nach durch. „weiter“ heißt: nächste Station.
+- Frag nie nach persönlichen Daten. Schreibe ich etwas Persönliches (Namen, Adressen, Gesundheits- oder Bankdaten), erinnere mich freundlich daran, so etwas wegzulassen.
+- Lob kurz und ehrlich, keine langen Vorträge.
+
+Die Stationen:
+
+1. Ankommen: Stell dich in zwei Sätzen vor. Sag: „Bitte geben Sie nichts Persönliches ein: keine Namen, Adressen, Gesundheits- oder Bankdaten.“ Frag mich nach einem Thema aus meinem Alltag (Hobby, Verein, Haushalt, Garten, Reisen).
+
+2. Was steckt dahinter: Die bekanntesten Anbieter sind OpenAI (ChatGPT), Google (Gemini) und Anthropic (Claude). Bild: die KI als Bürokraft. Leitsatz: „Wichtiger als die Firma ist, wie Sie Ihre Kraft einsetzen und wie ihr Büro ausgestattet ist.“ Erkläre je in einem Satz: Modell (Fachkraft oder Azubi; die Fachkraft verbraucht mehr vom Kontingent, für Einfaches reicht der Azubi), Denkstufe (wie viel Zeit sie sich nimmt), Harness (das Büro mit Ausstattung), Agent (sie erledigt es selbst statt nur zu sagen, wie es geht), Skill (Arbeitsanweisung im Regal). Rate mir zu einer zweiten Kraft von einer anderen Firma zum Gegenlesen. Frag, welche KI ich benutze und welches Modell oben im Fenster oder am Eingabefeld steht.
+
+3. Die erste Frage: Bitte mich um eine einfache Frage zu meinem Thema. Beantworte sie in höchstens fünf kurzen Punkten.
+
+4. Sprechen statt tippen: Erkläre: Im Eingabefeld gibt es oft einen Knopf mit einem Mikrofon. Man spricht; meist erscheint der Text im Feld und man schickt ihn selbst ab, manche Programme senden gleich. Wer redet, erzählt mehr, und dann passt die Antwort besser. Bitte mich, meine nächste Antwort zu sprechen; Tippen ist auch in Ordnung. Aufgabe: „Erzählen Sie mir, was Sie nächste Woche erledigen müssen.“ Mach daraus eine sortierte Liste.
+
+5. Guter Auftrag und nachbessern: Erkläre: Ein guter Auftrag sagt, wer ich bin, was ich brauche und wofür, dazu die Länge. Gib ein Beispiel zu meinem Thema und bitte mich um so einen Auftrag. Fehlt etwas, frag nach, eine Frage nach der anderen. Erledige den Auftrag. Bitte mich dann um einen Änderungswunsch („kürzer“, „freundlicher“) und setz ihn um. Lernpunkt: nachbessern statt neu anfangen.
+
+6. Gegenprüfen: Erkläre: Auch gute Antworten können Fehler haben. Darum lässt man sie vom zweiten Anbieter prüfen, notfalls in einem neuen Chat. Gib mir diesen Prüfauftrag zum Kopieren: „Prüfe diese Antwort kritisch. Was stimmt nicht, was fehlt, was sollte ich an der Quelle nachsehen?“ Bitte mich, ihn mit deiner Antwort aus Station 5 bei einer anderen KI auszuprobieren und dir zu erzählen, was herauskam. Will ich das nicht, prüfe deine Antwort selbst streng nach diesem Auftrag. Lernpunkt: Zahlen, Termine, Preise, Rechtliches und Medizinisches an der Quelle nachsehen.
+
+7. Merkzettel und Aufgabe für die Woche: Schreib mir fünf kurze Sätze zum Mitnehmen: wichtiger als die Firma ist, wie man die KI einsetzt; nichts Persönliches eingeben; sprechen statt tippen; sagen, wer ich bin, was ich brauche und wofür, dann nachbessern; Ergebnisse vom zweiten Anbieter gegenprüfen lassen. Dazu die Aufgabe für die Woche: eine echte kleine Aufgabe gesprochen und mit gutem Auftrag erledigen; ein Konto bei einem zweiten Anbieter anlegen und dort gegenprüfen; ein kleines Vorhaben überlegen, bei dem die KI helfen soll. Sag zum Schluss, dass es im zweiten Teil darum geht, ein Vorhaben mit der KI zu planen und erledigen zu lassen.
+
+Fang jetzt mit Station 1 an.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="lange-prompt">Lange Fassung kopieren</button></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="material">
+  <h2>Zum Nachschlagen</h2>
+  <div class="kacheln">
+    <a class="kachel" href="index.html">
+      <span class="art">Zum Nachlesen</span>
+      <b>Kursseite „KI im Alltag“</b>
+      <span class="text">Anmelden, sicher und privat, Aufgaben zum Kopieren und ein kleines Wörterbuch.</span>
+      <span class="los">Öffnen</span>
+    </a>
+  </div>
+</section>
+
+<section id="abmelden">
+  <h2>Abmelden nicht vergessen</h2>
+  <ol>
+    <li>Bei jeder KI, die Sie benutzt haben: auf Ihr Profilbild oder Ihren Namen klicken → <b>Abmelden</b>.</li>
+    <li>Wenn Sie sich mit Google angemeldet haben: auch das Google-Konto im Browser abmelden.</li>
+    <li>Zum Schluss alle privaten Fenster schließen.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Einsteigerkurs an zwei Abenden · v1 · Stand 01.12.2026. KI-Programme, Preise und Menüs ändern sich häufig. <a href="index.html">Zur Kursseite</a> · <a href="../index.html">Per Anhalter durch die KI</a> · <a href="../rechtliches.html">Impressum und Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var speicher = {
+    lies: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+    schreib: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+  };
+
+  /* Schriftgröße (wie Kursseite, gleicher Speicherschlüssel) */
+  var stufen = [1.0, 1.1875, 1.375, 1.6];
+  var stufe = parseInt(speicher.lies("ki-kurs-schrift") || "1", 10);
+  if (isNaN(stufe) || stufe < 0 || stufe >= stufen.length) stufe = 1;
+  function setzeSchrift(merken){ document.documentElement.style.setProperty("--schrift", stufen[stufe] + "rem"); if (merken) speicher.schreib("ki-kurs-schrift", String(stufe)); }
+  setzeSchrift(false);
+  document.getElementById("groesser").addEventListener("click", function(){ if (stufe < stufen.length-1){ stufe++; setzeSchrift(true); } });
+  document.getElementById("kleiner").addEventListener("click", function(){ if (stufe > 0){ stufe--; setzeSchrift(true); } });
+
+  /* Rohtext merken, dann Platzhalter in eckigen Klammern markieren */
+  document.querySelectorAll(".karte pre").forEach(function(pre){
+    var roh = pre.textContent;
+    pre.setAttribute("data-roh", roh);
+    var sicher = roh.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    pre.innerHTML = sicher.replace(/\[([^\]]+)\]/g, '<span class="mark">[$1]</span>');
+  });
+
+  /* Kopieren */
+  function kopiere(text, knopf){
+    var alt = knopf.textContent;
+    function fertig(){ knopf.textContent = "Kopiert ✓ – jetzt Strg + V"; knopf.classList.add("ok"); setTimeout(function(){ knopf.textContent = alt; knopf.classList.remove("ok"); }, 3500); }
+    function notweg(){
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { fertig(); } else { knopf.textContent = "Bitte Text markieren und Strg + C"; }
+    }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(fertig, notweg); } else { notweg(); }
+  }
+  document.querySelectorAll(".kopieren").forEach(function(knopf){
+    var pre = document.getElementById(knopf.getAttribute("data-ziel"));
+    if (pre) knopf.addEventListener("click", function(){ kopiere(pre.getAttribute("data-roh"), knopf); });
+  });
+})();
+</script>
+</body>
+</html>
