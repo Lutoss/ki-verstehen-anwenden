@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI im Alltag nutzen – zwei Abende</title>
-<meta name="description" content="KI im Alltag nutzen, Einsteigerkurs an zwei Abenden: alle Schritte beider Abende mit Texten zum Kopieren, von der ersten Frage bis zum Planen mit der KI, und der Kurs zu Hause mit Ihrer KI.">
+<meta name="description" content="KI im Alltag nutzen, Einsteigerkurs an zwei Abenden: alle Schritte beider Abende mit Texten zum Kopieren, von der ersten Frage bis zum eigenen Projekt mit der KI, und der Kurs zu Hause mit Ihrer KI.">
 <!--
-  Einsteigerkurs an zwei Abenden (Kurs 262P360, Vilsbiburg) · v2 · Stand 05.12.2026
-  Abend 1: Schritte 1 bis 6. Abend 2: Schritte 7 bis 11 (ol.schritte.weiter zaehlt ab 7).
+  Einsteigerkurs an zwei Abenden (Kurs 262P360, Vilsbiburg) · v3 · Stand 08.12.2026
+  Abend 1: Schritte 1 bis 6. Abend 2: Projekt anlegen und führen, Schritte 7 bis 11 (ol.schritte.weiter zaehlt ab 7).
+  Danach "Wenn Sie weitermachen möchten": Schritte 12 bis 15 (ol.schritte.weiter2 zaehlt ab 12).
   Kursbegleiter für zu Hause (Zusatz): kursbegleiter.md, Link-Prompt und lange Fassung (beide Abende) in #zu-hause.
   Kopier-Knöpfe nehmen den Text aus dem <pre> (data-roh), daher im <pre> kein Einzug und keine Zeichen & < >.
-  Quelle: .scratch/dezember-2026/main-v3.html, gebaut mit baue_seite.py.
+  Quelle: .scratch/dezember-2026/main-v4.html, gebaut mit baue_seite.py.
 -->
 <style>
 @font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url("assets/kurs-2-0/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2")}
@@ -60,6 +61,7 @@ section{padding:30px 0;border-top:1px solid var(--linie)}
 section:first-of-type{border-top:0}
 ol.schritte{list-style:none;padding:0;margin:0;counter-reset:schritt}
 ol.schritte.weiter{counter-reset:schritt 6}
+ol.schritte.weiter2{counter-reset:schritt 11}
 ol.schritte>li{counter-increment:schritt;position:relative;padding:0 0 0 3.2rem;margin:0 0 30px}
 ol.schritte>li::before{content:counter(schritt);position:absolute;left:0;top:-.1em;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--tinte);color:var(--papier);display:grid;place-items:center;font-weight:800}
 ol.schritte>li>h3{margin:0 0 .4em}
@@ -115,7 +117,7 @@ footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);
     <a class="zurueck" href="index.html">← Zur Kursseite „KI im Alltag“</a>
     <h1>KI im Alltag nutzen · Einsteigerkurs an zwei Abenden</h1>
     <p class="untertitel">Vilsbiburg · Dienstag, 1. und 8. Dezember 2026 · je 19–21 Uhr</p>
-    <span class="version">Stand 05.12.2026</span>
+    <span class="version">Stand 08.12.2026</span>
     <div class="werkzeuge" role="group" aria-label="Darstellung">
       <button class="knopf" id="kleiner" type="button" aria-label="Schrift kleiner">A−</button>
       <button class="knopf voll" id="groesser" type="button" aria-label="Schrift größer">A+</button>
@@ -173,7 +175,7 @@ footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);
         <div class="begriff"><b>Denkstufe</b><span>Wie viel Zeit sie sich nimmt: eine schnelle Antwort im Vorbeigehen auf dem Flur, oder hinsetzen, durchdenken, nachrechnen. Mehr Zeit hilft bei kniffligen Aufgaben, dauert aber länger und verbraucht ebenfalls mehr.</span></div>
         <div class="begriff"><b>Harness</b><span>Das Büro mit seiner Ausstattung: Telefon, PC, Internet, Aktenschrank. Bei der KI ist das das Programm drumherum, also Chat-Fenster, App oder Agenten-Programm. Dieselbe Kraft schafft in einem gut ausgestatteten Büro mehr.</span></div>
         <div class="begriff"><b>Agent</b><span>Dieselbe Kraft mit dem Auftrag „Erledige das“ statt „Sag mir, wie es geht“. Sie arbeitet mehrere Schritte selbst ab und fragt nach, wenn etwas fehlt.</span></div>
-        <div class="begriff"><b>Skill</b><span>Eine Arbeitsanweisung im Ordner im Regal. Die Kraft nimmt sie heraus, wenn sie gebraucht wird. Es gibt viele fertige von anderen. Mehr dazu in Schritt 10.</span></div>
+        <div class="begriff"><b>Skill</b><span>Eine Arbeitsanweisung im Ordner im Regal. Die Kraft nimmt sie heraus, wenn sie gebraucht wird. Es gibt viele fertige von anderen. Mehr dazu in Schritt 14.</span></div>
       </div>
       <p class="regel">Unser Rat: Haben Sie immer einen zweiten Anbieter, also eine zweite Kraft von einer anderen Firma. Sie liest Ergebnisse unabhängig gegen (Schritt 5).</p>
       <p class="leise">Welche Modelle gerade vorn liegen, zeigen Ranglisten wie <a href="https://llm-stats.com/">llm-stats.com</a> (englisch). Vorn liegt mal dieser, mal jener; entscheidend ist, wie Sie Ihre KI einsetzen.</p>
@@ -257,7 +259,7 @@ footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);
         <li>Sagen Sie, wer Sie sind, was Sie brauchen und wofür.</li>
         <li>Legen Sie ein Konto bei einem zweiten Anbieter an und lassen Sie dort das Ergebnis gegenprüfen.</li>
       </ul>
-      <p>Überlegen Sie sich außerdem ein kleines Vorhaben, bei dem Ihnen die KI helfen soll, zum Beispiel einen Ausflug, ein Fest oder das Aufräumen Ihrer Fotos. Am zweiten Abend planen Sie es mit der KI (Schritt 7).</p>
+      <p>Überlegen Sie sich außerdem ein kleines Vorhaben, bei dem Ihnen die KI helfen soll, zum Beispiel einen Ausflug, ein Fest oder das Aufräumen Ihrer Fotos. Am zweiten Abend planen Sie es mit der KI als Projekt (Schritte 7 bis 11).</p>
       <div class="karte">
         <h4>Zum Kopieren: Ihre eigene Aufgabe</h4>
 <pre id="p-eigene-aufgabe">Ich bin [wer Sie sind]. Ich brauche [was Sie brauchen]. Es ist für [wen oder wofür]. Bitte [Länge und Ton]. Wenn dir etwas fehlt, frag mich zuerst, eine Frage nach der anderen.</pre>
@@ -279,26 +281,106 @@ footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);
 </section>
 
 <section id="abend-2">
-  <h2>Abend 2 · Mit der KI etwas erledigen</h2>
-  <p>Die Schritte gehen bei 7 weiter. Sie brauchen dafür die KI Ihrer Wahl (Schritt 2), mit Konto oder ohne. Nur für Schritt 8 brauchen Sie in der Regel ein Konto.</p>
+  <h2>Abend 2 · Ein Projekt mit der KI anlegen und führen</h2>
+  <p>Die Schritte gehen bei 7 weiter. An einem durchgehenden Beispiel sehen Sie, wie Sie ein größeres Vorhaben mit der KI Schritt für Schritt erledigen: von der ersten Anweisung bis zur Prüfung durch eine zweite KI.</p>
+  <p>Unser Beispiel ist erfunden: <b>die Feier zum 70. Geburtstag von Oma Resi</b>, etwa 25 Gäste, ein Budget, Wirtshaus oder daheim. Sie können stattdessen gleich Ihr eigenes Vorhaben nehmen: Ersetzen Sie einfach, was in eckigen Klammern steht.</p>
   <ol class="schritte weiter">
 
-    <li id="planen">
-      <h3>Erst planen, dann machen lassen</h3>
-      <p>Bei einem größeren Vorhaben, etwa einem Ausflug, einem Fest oder dem Aufräumen Ihrer Fotos, lohnt es sich, nicht gleich loszulegen. Lassen Sie die KI zuerst fragen, was sie wissen muss. Dann schreibt sie einen Plan in Schritten. Erst wenn Sie einverstanden sind, fängt sie an.</p>
+    <li id="projekt">
+      <h3>Ein Projekt anlegen und der KI Anweisungen geben</h3>
+      <p>Ein <b>Projekt</b> ist wie ein Ordner für ein Vorhaben. Darin liegen Ihre Anweisungen an die KI und mehrere Chats zum selben Thema. Alles bleibt beisammen, und die Anweisungen gelten in jedem Chat des Projekts. Sie müssen sie also nur einmal schreiben.</p>
+      <p><b>So geht es bei ChatGPT</b> (angemeldet; laut Hilfe auch im Gratis-Konto):</p>
+      <ol>
+        <li>Fahren Sie links in der Seitenleiste mit der Maus auf <b>„Projekte“</b> und klicken Sie auf das <b>Plus-Zeichen (+)</b> für ein neues Projekt.</li>
+        <li>Geben Sie einen Namen ein, zum Beispiel „Geburtstag Oma Resi“, und klicken Sie auf <b>„Projekt erstellen“</b>.</li>
+        <li>Öffnen Sie im Projekt oben rechts das Menü mit den drei Punkten (•••) und dann die <b>Projekteinstellungen</b>. Fügen Sie dort den Text unten in das Feld für die Anweisungen ein und speichern Sie.</li>
+      </ol>
+      <p class="leise">Beim Anlegen können Sie wählen, dass sich das Projekt nur an seine eigenen Chats erinnert (in der Hilfe heißt das „rein projektbezogene Erinnerung“). Dann mischt sich nichts aus Ihren übrigen Chats hinein. Andere KIs haben Ähnliches, teils unter anderem Namen.</p>
       <div class="karte">
-        <h4>Zum Kopieren: erst planen</h4>
-<pre id="p-planen">Ich möchte [im Frühjahr einen Tagesausflug mit meinen Enkeln machen]. Bevor du etwas vorschlägst: Stell mir zuerst die Fragen, die du dafür brauchst, eine Frage nach der anderen, höchstens fünf. Mach dann einen Plan in nummerierten Schritten. Fang mit der Umsetzung erst an, wenn ich „OK“ schreibe.</pre>
+        <h4>Zum Kopieren: Anweisungen für das Projekt</h4>
+<pre id="p-projekt-anweisungen">Ich bin [die Tochter von Oma Resi] und plane mit dir [die Feier zu ihrem 70. Geburtstag]. In diesem Projekt geht es nur um dieses Vorhaben. Antworte auf Deutsch, in einfachen Worten und kurz. Wenn dir etwas fehlt, frag mich, immer nur eine Frage auf einmal. Fang nichts Größeres an, bevor ich „OK“ sage. Was du nicht sicher weißt, zum Beispiel Preise oder Öffnungszeiten, kennzeichnest du als unsicher.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-projekt-anweisungen">Text kopieren</button></div>
+      </div>
+      <p class="regel">Ohne Konto oder ohne Projekt geht es auch: Öffnen Sie einen normalen Chat und schicken Sie die Anweisungen als erste Nachricht. Danach machen Sie im selben Chat mit Schritt 8 weiter. Fragt die KI schon los, schicken Sie trotzdem den Text aus Schritt 8; dann fragt sie geordnet.</p>
+    </li>
+
+    <li id="planen">
+      <h3>Das Vorhaben klären: erst fragen lassen, dann planen</h3>
+      <p>Starten Sie im Projekt einen <b>neuen Chat</b>. Lassen Sie die KI nicht gleich loslegen, sondern zuerst fragen, was sie wissen muss. Dann schreibt sie einen Plan in Schritten. Erst wenn Sie einverstanden sind, fängt sie an.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: erst fragen, dann planen</h4>
+<pre id="p-planen">Mein Vorhaben: [die Feier zum 70. Geburtstag von Oma Resi]. Bevor du etwas vorschlägst: Stell mir zuerst die Fragen, die du dafür brauchst, eine Frage nach der anderen, höchstens fünf. Mach dann einen Plan in nummerierten Schritten. Fang mit der Umsetzung erst an, wenn ich „OK“ schreibe.</pre>
         <div class="aktion"><button class="kopieren" type="button" data-ziel="p-planen">Text kopieren</button></div>
       </div>
-      <p>Beantworten Sie die Fragen, so gut Sie können, gern gesprochen (Schritt 3). Passt etwas am Plan nicht, sagen Sie es im selben Chat, zum Beispiel: „Schritt 3 lieber am Vormittag.“ Passt der Plan, geben Sie das OK:</p>
+      <p>Beantworten Sie die Fragen am besten <b>gesprochen</b> (Mikrofon-Knopf, Schritt 3): Wer redet, erzählt mehr. Sehen Sie keinen Mikrofon-Knopf, tippen Sie Ihre Antwort. Passt etwas am Plan nicht, sagen Sie es im selben Chat, zum Beispiel: „Die Musik lieber erst am Nachmittag.“</p>
+    </li>
+
+    <li id="schritt-eins">
+      <h3>Schritt 1 erledigen lassen, prüfen und nachbessern</h3>
+      <p>Passt der Plan, geben Sie das OK, aber nur für den ersten Schritt.</p>
       <div class="karte">
         <h4>Zum Kopieren: OK geben</h4>
 <pre id="p-plan-ok">OK, der Plan passt. Erledige jetzt nur Schritt 1 und zeig mir das Ergebnis. Warte dann, bevor du weitermachst.</pre>
         <div class="aktion"><button class="kopieren" type="button" data-ziel="p-plan-ok">Text kopieren</button></div>
       </div>
+      <p>Lesen Sie das Ergebnis in Ruhe. Stimmt etwas nicht, sagen Sie es im selben Chat, statt neu anzufangen.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: nachbessern</h4>
+<pre id="p-projekt-nachbessern">Das passt fast. Bitte ändere noch: [Wenig Arbeit ist mir wichtiger. Empfiehl mir einen Ort und begründe es in zwei Sätzen].</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-projekt-nachbessern">Text kopieren</button></div>
+      </div>
       <p class="regel">Kleine Schritte: Schauen Sie nach jedem Schritt kurz auf das Ergebnis. Ein Fehler am Anfang kostet dann nur einen Schritt.</p>
     </li>
+
+    <li id="stand">
+      <h3>Den Stand festhalten und im neuen Chat weitermachen</h3>
+      <p>Ein Chat wird mit der Zeit lang. Lassen Sie sich deshalb am Ende den Stand zusammenfassen. Damit machen Sie später in einem neuen Chat nahtlos weiter.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: Stand festhalten</h4>
+<pre id="p-stand">Fasse den Stand zusammen: was entschieden ist, was offen ist, was als Nächstes kommt. Kurz und in Stichpunkten, damit ich in einem neuen Chat nahtlos weitermachen kann.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-stand">Text kopieren</button></div>
+      </div>
+      <p>Kopieren Sie die Zusammenfassung (Knopf „Kopieren“ unter der Antwort) und fügen Sie sie gleich in eine Textdatei ein, zum Beispiel im Programm „Editor“. Dort ist sie sicher, auch wenn Sie danach etwas anderes kopieren oder der alte Chat nicht mehr zu finden ist. Für die nächste Teilaufgabe starten Sie einen <b>neuen Chat im selben Projekt</b>. Die Anweisungen aus Schritt 7 gelten dort weiter, Sie müssen sie nicht noch einmal schreiben. Teilaufgaben im Beispiel: Ablauf und Aufgabenliste, der Einladungstext, Essen und Einkauf mit Budget.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: im neuen Chat weitermachen</h4>
+<pre id="p-neuer-chat">Wir machen mit [dem Einladungstext] weiter. Hier ist der Stand aus dem letzten Chat:
+
+[Zusammenfassung hier einfügen]
+
+Wenn dir etwas fehlt, frag mich zuerst, eine Frage nach der anderen.</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-neuer-chat">Text kopieren</button></div>
+      </div>
+      <p class="leise">Ohne Projekt: Schicken Sie im neuen Chat zuerst wieder die Anweisungen aus Schritt 7 und dann diesen Text mit der Zusammenfassung aus Ihrer Textdatei.</p>
+    </li>
+
+    <li id="zweite-ki">
+      <h3>Das Ergebnis von einer zweiten KI prüfen lassen</h3>
+      <p>Bevor Sie etwas buchen, bestellen oder verschicken: Lassen Sie den Plan oder den Text von einer KI eines <b>anderen Anbieters</b> prüfen. Haben Sie mit ChatGPT geplant, prüft zum Beispiel Gemini oder Claude. Haben Sie noch keinen zweiten Anbieter, nehmen Sie fürs Erste einen neuen Chat als zweite Durchsicht; unabhängiger ist aber eine KI einer anderen Firma. Den Plan oder die Zusammenfassung holen Sie aus Ihrer Textdatei.</p>
+      <div class="karte">
+        <h4>Zum Kopieren: Plan prüfen lassen</h4>
+<pre id="p-plan-pruefen">Prüfe diesen Plan für [eine Familienfeier mit etwa 25 Gästen] kritisch. Was fehlt, was passt nicht zusammen, und was sollte ich selbst nachprüfen, zum Beispiel Preise, Termine und Öffnungszeiten?
+
+[Plan oder Zusammenfassung hier einfügen]</pre>
+        <div class="aktion"><button class="kopieren" type="button" data-ziel="p-plan-pruefen">Text kopieren</button></div>
+      </div>
+      <p><b>Merken:</b> Preise, Termine und ob das Wirtshaus an dem Tag frei ist, klären Sie selbst: auf der Webseite oder am Telefon.</p>
+    </li>
+  </ol>
+
+  <div class="hinweis" id="mitnehmen-2">
+    <p><b>Drei Sätze zum Mitnehmen</b></p>
+    <ol>
+      <li>Ein Projekt hält ein Vorhaben beisammen: Anweisungen einmal schreiben, sie gelten in jedem Chat.</li>
+      <li>Erst fragen lassen, dann planen, dann OK geben, und Schritt für Schritt prüfen.</li>
+      <li>Den Stand festhalten, im neuen Chat weitermachen, und eine zweite KI prüft.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="weitermachen">
+  <h2>Wenn Sie weitermachen möchten</h2>
+  <p>Diese Schritte können Sie zu Hause ausprobieren, wenn Sie mehr sehen möchten. Für Schritt 12 brauchen Sie in der Regel ein Konto.</p>
+  <ol class="schritte weiter2">
 
     <li id="foto">
       <h3>Ein Foto oder eine Datei befragen und das Ergebnis prüfen</h3>
@@ -351,12 +433,13 @@ footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);
 <pre id="p-skill">Ich möchte verstehen, was ein Skill ist. Ich schreibe oft [Glückwunschkarten zu Geburtstagen im Verein]. Schreib mir eine Arbeitsanweisung für diese Aufgabe, an die du dich jedes Mal halten kannst: höchstens zehn Zeilen, in einfachen Worten. Ich hebe die Anweisung auf und kopiere sie beim nächsten Mal selbst in einen neuen Chat.</pre>
         <div class="aktion"><button class="kopieren" type="button" data-ziel="p-skill">Text kopieren</button></div>
       </div>
-      <p class="leise">Heben Sie die Anweisung auf, zum Beispiel in einer Textdatei, und kopieren Sie sie beim nächsten Mal mit in den Chat. Das ist schon fast ein Skill. Verlassen Sie sich nicht darauf, dass sich die KI die Anweisung von selbst merkt.</p>
+      <p class="leise">Heben Sie die Anweisung auf, zum Beispiel in einer Textdatei, und kopieren Sie sie beim nächsten Mal mit in den Chat. Das ist schon fast ein Skill, ähnlich wie die Anweisungen eines Projekts (Schritt 7). Verlassen Sie sich nicht darauf, dass sich die KI die Anweisung von selbst merkt.</p>
     </li>
 
     <li id="weiter">
       <h3>Wie es nach dem Kurs weitergeht</h3>
       <ul>
+        <li>Nehmen Sie sich ein eigenes Vorhaben und führen Sie es als Projekt wie in den Schritten 7 bis 11.</li>
         <li>Erledigen Sie jede Woche eine kleine echte Aufgabe mit der KI, gern gesprochen.</li>
         <li>Lassen Sie Wichtiges vom zweiten Anbieter gegenprüfen (Schritt 5).</li>
         <li>Gehen Sie den Kurs zu Hause mit Ihrer KI noch einmal durch (<a href="#zu-hause">Abschnitt unten</a>).</li>
@@ -369,15 +452,6 @@ footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);
       </div>
     </li>
   </ol>
-
-  <div class="hinweis" id="mitnehmen-2">
-    <p><b>Drei Sätze zum Mitnehmen</b></p>
-    <ol>
-      <li>Erst planen: Die KI fragt zuerst, macht einen Plan und fängt erst nach Ihrem OK an.</li>
-      <li>Ein Agent erledigt. Sie geben frei und prüfen.</li>
-      <li>Ein Skill ist eine Arbeitsanweisung im Regal. Viele fertige gibt es schon.</li>
-    </ol>
-  </div>
 </section>
 
 <section id="fragen">
@@ -408,7 +482,7 @@ footer{padding:26px 0 50px;border-top:1px solid var(--linie);color:var(--leise);
 So arbeitest du:
 - Sprich mich mit „Sie“ an. Deutsch, einfache Wörter, kurze Sätze.
 - Immer nur ein Schritt pro Nachricht, höchstens acht Zeilen. Am Ende steht genau eine Frage oder Aufgabe an mich. Dann wartest du auf meine Antwort.
-- Beginne jede Station mit „Station X von 7: Titel“, an Abend 2 mit „Station X von 5: Titel“.
+- Beginne jede Station mit „Station X von 7: Titel“, an Abend 2 mit „Station X von 6: Titel“.
 - Erkläre jeden Fachbegriff in einem halben Satz.
 - Geh die Stationen der Reihe nach durch. „weiter“ heißt: nächste Station.
 - Frag nie nach persönlichen Daten. Schreibe ich etwas Persönliches (Namen, Adressen, Gesundheits- oder Bankdaten), erinnere mich freundlich daran, so etwas wegzulassen.
@@ -429,19 +503,21 @@ Die Stationen:
 
 6. Gegenprüfen: Erkläre: Auch gute Antworten können Fehler haben. Darum lässt man sie vom zweiten Anbieter prüfen, notfalls in einem neuen Chat. Gib mir diesen Prüfauftrag zum Kopieren: „Prüfe diese Antwort kritisch. Was stimmt nicht, was fehlt, was sollte ich an der Quelle nachsehen?“ Bitte mich, ihn mit deiner Antwort aus Station 5 bei einer anderen KI auszuprobieren und dir zu erzählen, was herauskam. Will ich das nicht, prüfe deine Antwort selbst streng nach diesem Auftrag. Lernpunkt: Zahlen, Termine, Preise, Rechtliches und Medizinisches an der Quelle nachsehen.
 
-7. Merkzettel und Aufgabe für die Woche: Schreib mir fünf kurze Sätze zum Mitnehmen: wichtiger als die Firma ist, wie man die KI einsetzt; nichts Persönliches eingeben; sprechen statt tippen; sagen, wer ich bin, was ich brauche und wofür, dann nachbessern; Ergebnisse vom zweiten Anbieter gegenprüfen lassen. Dazu die Aufgabe für die Woche: eine echte kleine Aufgabe gesprochen und mit gutem Auftrag erledigen; ein Konto bei einem zweiten Anbieter anlegen und dort gegenprüfen; ein kleines Vorhaben überlegen, bei dem die KI helfen soll. Sag zum Schluss, dass es an Abend 2 darum geht, ein Vorhaben mit der KI zu planen und erledigen zu lassen, und dass ich mit „weiter mit Abend 2“ fortfahren kann.
+7. Merkzettel und Aufgabe für die Woche: Schreib mir fünf kurze Sätze zum Mitnehmen: wichtiger als die Firma ist, wie man die KI einsetzt; nichts Persönliches eingeben; sprechen statt tippen; sagen, wer ich bin, was ich brauche und wofür, dann nachbessern; Ergebnisse vom zweiten Anbieter gegenprüfen lassen. Dazu die Aufgabe für die Woche: eine echte kleine Aufgabe gesprochen und mit gutem Auftrag erledigen; ein Konto bei einem zweiten Anbieter anlegen und dort gegenprüfen; ein kleines Vorhaben überlegen, bei dem die KI helfen soll. Sag zum Schluss, dass es an Abend 2 darum geht, ein Vorhaben als Projekt mit der KI zu planen und Schritt für Schritt zu erledigen, und dass ich mit „weiter mit Abend 2“ fortfahren kann.
 
 Abend 2, die Stationen:
 
-1. Erst planen: Frag mich nach einem kleinen Vorhaben (Ausflug, Fest, Fotos aufräumen). Stell mir zuerst deine Fragen, eine nach der anderen, höchstens fünf. Schreib dann einen Plan in nummerierten Schritten. Fang erst an, wenn ich „OK“ schreibe, und erledige dann nur Schritt 1. Lernpunkt: kleine Schritte, nach jedem Schritt kurz prüfen.
+1. Projekt und Anweisungen: Erkläre, was ein Projekt ist: ein Ordner für ein Vorhaben mit eigenen Anweisungen und mehreren Chats. Frag mich nach einem Vorhaben (zum Beispiel eine Familienfeier, ein Ausflug, Fotos aufräumen). Schreib mir dafür kurze Anweisungen zum Kopieren: wer ich bin, worum es geht, wie du antworten sollst (einfach, kurz, eine Frage auf einmal, nichts Größeres ohne mein OK, Unsicheres kennzeichnen). Sag: Hat meine KI Projekte, kommen sie in die Projekteinstellungen; sonst schicke ich sie als erste Nachricht.
 
-2. Foto oder Datei: Erkläre, dass man über das Plus-Zeichen oder die Büroklammer im Eingabefeld ein Foto oder eine Datei geben kann, und dass man Name, Adresse und Nummern vorher abdeckt. Kann ich dir hier ein Foto geben, bitte mich um eines ohne Persönliches (zum Beispiel das Schild an einem Gerät), erkläre es und nenne zu jedem Punkt die Stelle. Geht das nicht, erkläre es nur und mach weiter.
+2. Erst fragen, dann planen: Stell mir deine Fragen zum Vorhaben, eine nach der anderen, höchstens fünf; ich darf sie gesprochen beantworten. Schreib dann einen Plan in nummerierten Schritten. Fang erst an, wenn ich „OK“ schreibe.
 
-3. Agent: Erkläre in drei Sätzen, was ein Agent ist: dieselbe Kraft mit „Erledige das“ statt „Sag mir, wie es geht“. Nenne die drei Regeln: eigener Ordner, nichts verschicken, kaufen oder löschen ohne mich, Ergebnis prüfen. Gib ein Beispiel zu meinem Thema.
+3. Schritt 1 und nachbessern: Erledige nur Schritt 1 und zeig mir das Ergebnis. Bitte mich um einen Änderungswunsch und setz ihn um. Lernpunkt: kleine Schritte, nach jedem Schritt kurz prüfen.
 
-4. Skill: Erkläre den Skill als Arbeitsanweisung im Regal, die die KI herausnimmt, wenn sie passt, und dass es viele fertige von anderen gibt. Biete freiwillig an, für eine Aufgabe, die ich oft mache, eine Arbeitsanweisung in höchstens zehn Zeilen zu schreiben, die ich aufhebe und beim nächsten Mal selbst in einen neuen Chat kopiere.
+4. Stand festhalten: Fasse den Stand zusammen: was entschieden ist, was offen ist, was als Nächstes kommt. Erkläre: Damit mache ich in einem neuen Chat nahtlos weiter; im Projekt gelten die Anweisungen dort weiter, ohne Projekt kopiere ich Anweisungen und Stand in den neuen Chat.
 
-5. Wie es weitergeht: Schlag mir fünf kleine Übungsaufgaben für die nächsten Wochen vor, eine pro Woche, je mit einem Satz, worauf ich beim Prüfen achte. Schreib dazu drei Sätze zum Mitnehmen: erst planen, dann machen lassen; ein Agent erledigt, ich gebe frei und prüfe; ein Skill ist eine Arbeitsanweisung im Regal.
+5. Zweite KI prüft: Gib mir diesen Prüfauftrag zum Kopieren: „Prüfe diesen Plan kritisch. Was fehlt, was passt nicht zusammen, und was sollte ich selbst nachprüfen, zum Beispiel Preise, Termine und Öffnungszeiten?“ Bitte mich, ihn mit dem Stand bei einer KI eines anderen Anbieters auszuprobieren. Will ich das nicht, prüfe selbst streng.
+
+6. Wie es weitergeht: Schlag mir fünf kleine Übungsaufgaben für die nächsten Wochen vor, je mit einem Satz, worauf ich beim Prüfen achte. Schreib drei Sätze zum Mitnehmen: ein Projekt hält ein Vorhaben beisammen; erst fragen lassen, dann planen, dann OK; Stand festhalten und eine zweite KI prüfen lassen. Biete zum Schluss an, kurz zu erklären, wie man ein Foto befragt, was ein Agent und was ein Skill ist.
 
 Fang jetzt mit Station 1 von Abend 1 an. Schreibe ich „Beginne mit Abend 2“, fang mit Station 1 von Abend 2 an.</pre>
         <div class="aktion"><button class="kopieren" type="button" data-ziel="lange-prompt">Lange Fassung kopieren</button></div>
@@ -475,7 +551,7 @@ Fang jetzt mit Station 1 von Abend 1 an. Schreibe ich „Beginne mit Abend 2“,
 
 <footer>
   <div class="wrap">
-    <p>Einsteigerkurs an zwei Abenden · v2 · Stand 05.12.2026. KI-Programme, Preise und Menüs ändern sich häufig. <a href="index.html">Zur Kursseite</a> · <a href="../index.html">Per Anhalter durch die KI</a> · <a href="../rechtliches.html">Impressum und Datenschutz</a></p>
+    <p>Einsteigerkurs an zwei Abenden · v3 · Stand 08.12.2026. KI-Programme, Preise und Menüs ändern sich häufig. <a href="index.html">Zur Kursseite</a> · <a href="../index.html">Per Anhalter durch die KI</a> · <a href="../rechtliches.html">Impressum und Datenschutz</a></p>
   </div>
 </footer>
 
