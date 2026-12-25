@@ -24,7 +24,7 @@ Fachkenntnisse. ChatGPT dient häufig als Beispiel; die Arbeitsprinzipien sind
 weitgehend auf vergleichbare KI-Assistenten übertragbar.
 
 Aktueller veröffentlichter Stand: Teil 1 V39 (28.10.2026), Teil 2 V23 und
-Zusatzlinks V36 (23.09.2026). Der Kurs ist die Fortsetzung des VHS-Einstiegskurses
+Zusatzlinks V36 (23.09.2026, Herstellerkurse ergänzt am 08.12.2026). Der Kurs ist die Fortsetzung des VHS-Einstiegskurses
 [„KI im Alltag“](keine-panik/index.html).
 
 ### Was der Kurs vermittelt
@@ -75,7 +75,7 @@ cd ki-verstehen-anwenden
 
 ```
 ki-verstehen-anwenden/
-├── index.html                       Startseite (verlinkt alles)
+├── index.html                       Startseite mit Kursübersicht
 ├── kurs/                            „Per Anhalter durch die KI“
 │   ├── teil-1-orientierung.html     Teil 1 — KI verstehen und anwenden
 │   ├── teil-2-projektwerkstatt.html Teil 2 — Projektwerkstatt
