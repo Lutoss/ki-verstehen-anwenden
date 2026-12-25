@@ -25,7 +25,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.chip{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
   body{
     margin:0; background:var(--paper); color:var(--ink);
     font-family:var(--font-sans); line-height:1.6;
@@ -70,15 +70,6 @@
   .card p{margin:0; color:var(--muted); font-size:.98rem; flex:1}
   .go{margin-top:18px; font-weight:600; color:var(--teal); font-size:.95rem}
   .go::after{content:" →"}
-
-  .designs{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-  .chip{
-    text-decoration:none; text-align:center; padding:16px 12px;
-    background:var(--surface-soft); border:1px solid var(--line); border-radius:10px;
-    color:var(--ink); font-weight:600; font-size:.95rem; transition:border-color .16s ease, color .16s ease;
-  }
-  .chip span{display:block; font-weight:400; font-size:.8rem; color:var(--muted); margin-top:4px}
-  .chip:hover{border-color:var(--violet); color:var(--violet)}
 
   footer{
     margin-top:34px; padding:30px 0 60px; border-top:1px solid var(--line);
@@ -161,18 +152,6 @@
       </div>
     </section>
 
-    <section>
-      <h2>Archiv: Design-Experimente</h2>
-      <p style="color:var(--muted); margin:-6px 0 16px; max-width:640px">
-        Fünf frühere Layoutstudien von Teil 1. Sie zeigen ältere Inhaltsstände und dienen nur noch als Designvergleich.</p>
-      <div class="designs">
-        <a class="chip" href="designs/lehrbuch.html">Lehrbuch<span>ruhig, textorientiert</span></a>
-        <a class="chip" href="designs/raster.html">Raster<span>kartenbasiertes Grid</span></a>
-        <a class="chip" href="designs/arbeitsheft.html">Arbeitsheft<span>zum Mitmachen</span></a>
-        <a class="chip" href="designs/neobrutal.html">Neo-Brutal<span>kräftig, kontrastreich</span></a>
-        <a class="chip" href="designs/terminal.html">Terminal<span>Mono/Code-Ästhetik</span></a>
-      </div>
-    </section>
   </main>
 
   <footer>
